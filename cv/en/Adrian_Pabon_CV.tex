@@ -6,7 +6,19 @@
 \usepackage{titlesec}
 \usepackage{tabularx}
 \usepackage{latexsym}
-\usepackage[T1]{fontenc}
+% --- Fonts: ATS-safe text extraction (real Unicode text, no "fi"/"fl" ligatures) ---
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\else
+  \usepackage{fontspec}
+  \setmainfont{lmroman10}[
+    Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Ligatures={NoCommon}]
+\fi
 \usepackage[english]{babel}
 
 % --- Global spacing / layout ---
@@ -63,7 +75,7 @@ Senior AI Engineer (LLMs, RAG \& AI Agents) \;|\; \textbf{AWS Certified Solution
 % ===== Summary =====
 \section{Professional Summary}
 \small
-Senior Data and AI Engineer shipping LLM, RAG, and agentic systems to production since 2024. AWS Certified Solutions Architect -- Associate. I build agentic architectures and RAG pipelines on vector databases (pgvector, Pinecone, OpenSearch), and evaluate LLM applications with custom datasets and LLM-as-a-judge. Scaled NAIA from a 500-user pilot to 13{,}000+ users with OpenAI LLMs, Redis, and Microsoft Graph/Azure. Built an agentic pipeline that migrates stored procedures to Java microservices, cutting migration documentation time from \textbf{2 days to 2 hours}. I deploy on AWS with serverless, event-driven architectures, Docker, Kubernetes, and Terraform.
+Senior Data and AI Engineer shipping LLM, RAG, and agentic systems to production since 2024. AWS Certified Solutions Architect -- Associate. I build agentic architectures and RAG pipelines on vector databases (pgvector, Pinecone, OpenSearch), and evaluate LLM applications with custom datasets and LLM-as-a-judge. Scaled NAIA from a 500-user pilot to 13{,}000+ users with OpenAI LLMs, Redis, and Microsoft Graph/Azure. Built an agentic pipeline that migrates stored procedures to Java microservices, cutting migration documentation time from \textbf{2 days to 2 hours}, and a serverless agentic recruiting platform that cut the hiring cycle by \textbf{50\%}. I deploy on AWS with serverless, event-driven architectures, Docker, Kubernetes, and Terraform.
 
 % ===== Core Skills / Keywords =====
 \section{Skills}
@@ -71,9 +83,10 @@ Senior Data and AI Engineer shipping LLM, RAG, and agentic systems to production
 \textbf{LLMs \& Agents:} OpenAI, Amazon Bedrock, LangChain, LangGraph, Hugging Face Transformers, multi-agent orchestration, tool-calling, routing, prompt engineering. \\
 \textbf{RAG \& Vector Search:} embeddings, chunking, retrieval, reranking; pgvector, Pinecone, ChromaDB, FAISS, OpenSearch, Bedrock Knowledge Bases. \\
 \textbf{LLM Evaluation:} custom evaluation datasets, LLM-as-a-judge, hallucination and answer-relevance metrics, prompt iteration. \\
-\textbf{Backend \& Migrations:} Python, Java, FastAPI/Flask, REST APIs, Redis, SQL, hexagonal architecture, stored procedure to microservice migration. \\
+\textbf{Backend \& Migrations:} Python, Java, FastAPI/Flask, REST APIs, gRPC, Redis, SQL, hexagonal architecture, stored procedure to microservice migration. \\
+\textbf{Code Quality \& Security:} SonarQube, Qualys, Prisma Cloud, Veracode. \\
 \textbf{Data:} data pipelines, DynamoDB data modeling, PostgreSQL, MongoDB, Databricks. \\
-\textbf{Cloud \& DevOps:} AWS (Lambda, Step Functions, Bedrock, SageMaker, DynamoDB, EventBridge, API Gateway, Cognito, EC2/S3/RDS), Terraform (IaC), Docker, Kubernetes (pod scaling and deployment configuration), Git, Azure, Oracle Cloud, IBM Cloud. \\
+\textbf{Cloud \& DevOps:} AWS (Lambda, Step Functions, Bedrock, SageMaker, DynamoDB, EventBridge, API Gateway, Cognito, Amplify, SES, EC2/S3/RDS), Terraform (IaC), Docker, Kubernetes/OpenShift (pod scaling and deployment configuration), Git, Azure, Oracle Cloud, IBM Cloud. \\
 \textbf{ML:} PyTorch, scikit-learn, fine-tuning. \\
 
 % ===== Experience =====
@@ -83,10 +96,10 @@ Senior Data and AI Engineer shipping LLM, RAG, and agentic systems to production
 {nyxn}{Remote, Colombia}
 {Senior Data and AI Engineer}{Feb 2026 -- Present}
 \begin{itemize}
-  \resumeItem{Built an agentic architecture that migrates core banking stored procedures to Java 25 microservices with hexagonal architecture: SP and dependency analysis, logic migration, and generation of adapters, models, and utilities.}
-  \resumeItem{Cut technical documentation time for SP migrations (Sonar, Prisma, Veracode, unit tests) from \textbf{2 days to 2 hours}.}
-  \resumeItem{Designed and orchestrated a serverless, event-driven AWS product to track open roles across the company (Lambda, DynamoDB, EventBridge, S3, Bedrock, API Gateway, Cognito, SES), with infrastructure as code in \textbf{Terraform}.}
-  \resumeItem{Built the product's data pipelines and designed its DynamoDB data model.}
+  \resumeItem{Built an agentic architecture, now in production, that migrates core banking stored procedures to Java 25 microservices with hexagonal architecture on OpenShift, connected through REST APIs and gRPC: SP and dependency analysis, logic migration, and generation of adapters, models, and utilities.}
+  \resumeItem{Cut technical documentation time for SP migrations from \textbf{2 days to 2 hours}; agents validate code smells, duplicated code, and security rules against SonarQube, Qualys, Prisma Cloud, and Veracode.}
+  \resumeItem{Designed and orchestrated a serverless, event-driven agentic recruiting platform on AWS, now in production, that cut the hiring cycle by \textbf{50\%} (Amplify, Lambda, DynamoDB, EventBridge, Bedrock, API Gateway, Cognito, SES), with infrastructure as code in \textbf{Terraform} and decisions driven by scalability, reliability, and maintainability.}
+  \resumeItem{Built the platform's data pipelines and designed its DynamoDB data model.}
 \end{itemize}
 \betweenRoles
 
