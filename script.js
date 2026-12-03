@@ -2,17 +2,13 @@ const SUPPORTED_LANGUAGES = ["en", "es"];
 
 const translations = {
   en: {
-    "meta.description":
-      "Senior AI & Data Engineer in Colombia building production GenAI on AWS: agentic AI systems, LLM/RAG, serverless event-driven architectures, and Java microservices. AWS Certified Solutions Architect – Associate.",
-    "meta.title": "Adrián Pabón Mendoza | Senior AI & Data Engineer · AWS Certified Solutions Architect · Agentic AI",
+    "meta.description": "Senior AI Engineer in Colombia building agentic AI and LLM/RAG systems on AWS, plus legacy-to-cloud migrations. AWS Certified Solutions Architect – Associate.",
+    "meta.title": "Adrián Pabón Mendoza · Senior AI Engineer · AWS SA",
     "meta.socialDescription":
       "Production GenAI on AWS: agentic AI systems, LLM/RAG, and serverless event-driven architectures with measurable impact.",
     "meta.locale": "en_US",
     "image.profileAlt": "Photo of Adrián Pabón Mendoza",
     "intro.tagline": "I build production GenAI systems: agentic architectures, LLM/RAG assistants, and serverless data platforms on AWS.",
-    "intro.experience": "Senior Data and AI Engineer with 3 years of experience taking applied AI from prototype to production.",
-    "intro.focus": "My work connects language models, data pipelines, and cloud infrastructure with measurable business impact.",
-    "intro.availability": "Senior Data and AI Engineer at nyxn · AWS Certified Solutions Architect – Associate",
     "intro.metricUsers": "users reached",
     "intro.metricCalls": "less routine call time",
     "intro.metricLatency": "assistant responses",
@@ -29,6 +25,15 @@ const translations = {
     "nav.education": "Education",
     "nav.projects": "Projects",
     "nav.research": "Research",
+    "nav.github": "GitHub",
+    "github.title": "GitHub Activity",
+    "github.lead": "Contributions over the last year, pulled live from my GitHub profile.",
+    "github.profile": "View profile on GitHub",
+    "github.total": "{{count}} contributions in the last year",
+    "github.day": "{{count}} contributions on {{date}}",
+    "github.gridLabel": "GitHub contribution calendar: {{count}} contributions in the last year",
+    "github.less": "Less",
+    "github.more": "More",
     "nav.interests": "Interests & Skills",
     "nav.contact": "Contact",
     "about.title": "About Me",
@@ -41,9 +46,9 @@ const translations = {
     "experience.title": "Experience",
     "experience.role1.title": "Senior Data and AI Engineer · nyxn",
     "experience.role1.point1":
-      "Designed and orchestrated a serverless, event-driven AWS product to track open roles across the company (Lambda, DynamoDB, EventBridge, S3, Bedrock, API Gateway, Cognito, SES), with infrastructure as code in Terraform.",
+      "Designed and orchestrated a serverless, event-driven agentic recruiting platform on AWS, now in production, that cut the hiring cycle by 50% (Amplify, Lambda, DynamoDB, EventBridge, Bedrock, API Gateway, Cognito, SES), with infrastructure as code in Terraform.",
     "experience.role1.point2":
-      "Built an agentic architecture that migrates stored procedures to Java 25 microservices with hexagonal architecture: SP and dependency analysis, logic migration, and construction of adapters, models, and utilities.",
+      "Built an agentic architecture that migrates stored procedures to Java 25 microservices with hexagonal architecture, running on OpenShift and connected through REST APIs and gRPC: SP and dependency analysis, logic migration, and generation of adapters, models, and utilities.",
     "experience.role1.point3":
       "Cut technical documentation time for SP migrations (Sonar, Prisma, Veracode, unit tests) from 2 days to 2 hours.",
     "experience.role1.point4":
@@ -93,6 +98,9 @@ const translations = {
     "projects.theft.title": "Theft Detection (Computer Vision)",
     "projects.theft.description":
       "Production CV pipeline for micro-market security, including dataset curation, labeling, model training/validation, and hold-out evaluation.",
+    "projects.rag.title": "Serverless RAG Assistant on AWS",
+    "projects.rag.meta": "2026 · Bedrock · S3 Vectors · Lambda · EventBridge · SQS · Cognito · Terraform",
+    "projects.viewCode": "View code",
     "projects.theft.meta": "2024 · Impact: 80% reduction in manual camera review time",
     "research.title": "Research",
     "research.googleScholar": "Google Scholar",
@@ -103,13 +111,6 @@ const translations = {
     "interests.groupAi": "AI & GenAI",
     "interests.groupCloud": "Cloud & Data",
     "interests.groupEng": "Languages & Engineering",
-    "interests.softSkills": "Soft skills",
-    "interests.soft.problemSolving": "Problem solving",
-    "interests.soft.communication": "Clear communication",
-    "interests.soft.writing": "Technical writing",
-    "interests.soft.teamwork": "Team collaboration",
-    "interests.soft.ownership": "Ownership",
-    "interests.soft.prototyping": "Fast prototyping",
     "contact.title": "Contact",
     "contact.email": "Email",
     "contact.linkedin": "LinkedIn",
@@ -121,19 +122,50 @@ const translations = {
     "contact.download": "English (PDF)",
     "contact.cvOther": "Spanish (PDF)",
     "footer.updatedLabel": "Last updated:",
+    "meta.ogImageAlt": "Adrián Pabón Mendoza, Senior AI Engineer, AWS Certified Solutions Architect – Associate",
+    "ld.description": "Senior AI Engineer building production GenAI on AWS: agentic AI systems, LLM/RAG, serverless event-driven architectures, and legacy-to-cloud migrations.",
+    "ld.occupation": "Senior AI & Data Engineer",
+    "intro.role": "Senior AI Engineer · Agentic AI & LLM/RAG on AWS",
+    "intro.currentRole": "Senior Data and AI Engineer at nyxn",
+    "projects.featured": "Personal project · AWS architecture",
+    "projects.facts.problem": "Problem",
+    "projects.facts.architecture": "Architecture",
+    "projects.facts.tradeoffs": "Trade-offs",
+    "projects.facts.result": "Result",
+    "projects.rag.diagramAlt": "Serverless RAG architecture on AWS: upload, asynchronous ingestion and query flows",
+    "projects.rag.diagramCaption": "Click to enlarge the diagram",
+    "lightbox.close": "Close",
+    "lightbox.label": "Enlarged diagram",
+    "projects.rag.problem": "Answer questions about private documents with cited sources, without paying for idle infrastructure.",
+    "projects.rag.architecture": "Pre-signed uploads go straight to S3. S3 events flow through EventBridge and SQS to a Lambda that syncs a Bedrock Knowledge Base (Titan embeddings, S3 Vectors). Queries reach a Cognito-secured API Gateway, where a Lambda runs Retrieve, then Converse.",
+    "projects.rag.tradeoffs": "S3 Vectors instead of OpenSearch Serverless keeps idle cost near $0. SQS batches uploads because a Knowledge Base runs one ingestion job at a time. One least-privilege IAM role per component; decisions recorded as ADRs.",
+    "projects.rag.result": "Working end-to-end assistant that answers with source citations, built console-first and being codified in Terraform.",
+    "projects.rag.codeAria": "View the Serverless RAG Assistant code on GitHub",
+    "projects.facts.criteria": "Design criteria",
+    "projects.facts.quality": "Quality & security gates",
+    "projects.ria.eyebrow": "In production · nyxn",
+    "projects.ria.title": "Agentic Recruiting Platform",
+    "projects.ria.problem": "Hiring was slow: vacancy requests didn't clearly state what was needed and the process had no clear order, from the request through screening, interviews, offer and hiring.",
+    "projects.ria.architecture": "Serverless, event-driven platform on AWS: Amplify front end, API Gateway with Cognito, Lambda, EventBridge between hiring stages, DynamoDB, Bedrock-powered agents and SES email notifications, with infrastructure as code in Terraform.",
+    "projects.ria.criteria": "Every architecture decision is evaluated for scalability, reliability and maintainability: pay-per-use services that scale with demand, decoupled stages through events, and a DynamoDB data model designed around the platform's access patterns.",
+    "projects.ria.result": "In production across the company: the hiring cycle, from vacancy request to hire, is now 50% shorter.",
+    "projects.ria.meta": "2026 · Amplify · API Gateway · Cognito · Lambda · EventBridge · DynamoDB · Bedrock · SES · Terraform",
+    "projects.migration.eyebrow": "In production · Agentic AI",
+    "projects.migration.title": "Agentic Migration: Stored Procedures → Java Microservices",
+    "projects.migration.problem": "Core business logic lived in legacy stored procedures and had to move to cloud-native microservices, with every service passing the company's and the client's quality and security standards.",
+    "projects.migration.architecture": "A multi-agent pipeline analyzes each stored procedure and its dependencies, migrates the logic to Java 25 microservices with hexagonal architecture, and generates adapters, models and utilities. Services run on OpenShift (Kubernetes) and communicate through REST APIs and gRPC.",
+    "projects.migration.quality": "Agents check every service against SonarQube, Qualys, Prisma Cloud and Veracode: code smells, duplicated code blocks, and security rules defined by the company and the client.",
+    "projects.migration.result": "Technical documentation per migration (quality, security and unit-test evidence) went from 2 days to 2 hours.",
+    "projects.migration.meta": "2026 · Java 25 · Hexagonal architecture · OpenShift · REST APIs · gRPC · SonarQube · Qualys · Prisma Cloud · Veracode",
   },
   es: {
-    "meta.description":
-      "Ingeniero Senior de IA y Datos en Colombia que construye GenAI en producción sobre AWS: sistemas de IA agéntica, LLM/RAG, arquitecturas serverless event-driven y microservicios en Java. AWS Certified Solutions Architect – Associate.",
-    "meta.title": "Adrián Pabón Mendoza | Ingeniero Senior de IA y Datos · AWS Certified Solutions Architect · IA agéntica",
+    "meta.description": "Ingeniero Senior de IA en Colombia: IA agéntica y LLM/RAG en AWS, y migración de sistemas legados a la nube. AWS Certified Solutions Architect – Associate.",
+    "meta.title": "Adrián Pabón Mendoza · Ingeniero Senior de IA · AWS SA",
     "meta.socialDescription":
       "GenAI en producción sobre AWS: sistemas de IA agéntica, LLM/RAG y arquitecturas serverless event-driven con impacto medible.",
     "meta.locale": "es_CO",
     "image.profileAlt": "Foto de Adrián Pabón Mendoza",
     "intro.tagline": "Construyo sistemas GenAI en producción: arquitecturas agénticas, asistentes LLM/RAG y plataformas de datos serverless en AWS.",
-    "intro.experience": "Ingeniero Senior de Datos e IA con 3 años de experiencia llevando IA aplicada de prototipo a producción.",
-    "intro.focus": "Mi trabajo conecta modelos de lenguaje, pipelines de datos e infraestructura cloud con impacto medible en negocio.",
-    "intro.availability": "Ingeniero Senior de Datos e IA en nyxn · AWS Certified Solutions Architect – Associate",
     "intro.metricUsers": "usuarios alcanzados",
     "intro.metricCalls": "menos tiempo en llamadas rutinarias",
     "intro.metricLatency": "respuestas del asistente",
@@ -150,6 +182,15 @@ const translations = {
     "nav.education": "Educación",
     "nav.projects": "Proyectos",
     "nav.research": "Investigación",
+    "nav.github": "GitHub",
+    "github.title": "Actividad en GitHub",
+    "github.lead": "Contribuciones del último año, tomadas en vivo de mi perfil de GitHub.",
+    "github.profile": "Ver perfil en GitHub",
+    "github.total": "{{count}} contribuciones en el último año",
+    "github.day": "{{count}} contribuciones el {{date}}",
+    "github.gridLabel": "Calendario de contribuciones de GitHub: {{count}} contribuciones en el último año",
+    "github.less": "Menos",
+    "github.more": "Más",
     "nav.interests": "Intereses y habilidades",
     "nav.contact": "Contacto",
     "about.title": "Sobre mí",
@@ -162,9 +203,9 @@ const translations = {
     "experience.title": "Experiencia",
     "experience.role1.title": "Ingeniero Senior de Datos e IA · nyxn",
     "experience.role1.point1":
-      "Diseñé y orquesté un producto serverless y event-driven en AWS para hacer seguimiento de los roles abiertos en la compañía (Lambda, DynamoDB, EventBridge, S3, Bedrock, API Gateway, Cognito, SES), con infraestructura como código en Terraform.",
+      "Diseñé y orquesté una plataforma agéntica de selección serverless y event-driven en AWS, hoy en producción, que redujo el ciclo de contratación en 50% (Amplify, Lambda, DynamoDB, EventBridge, Bedrock, API Gateway, Cognito, SES), con infraestructura como código en Terraform.",
     "experience.role1.point2":
-      "Construí una arquitectura agéntica que migra stored procedures a microservicios en Java 25 con arquitectura hexagonal: análisis del SP y sus dependencias, migración de la lógica y construcción de adapters, modelos y utilidades.",
+      "Construí una arquitectura agéntica que migra stored procedures a microservicios en Java 25 con arquitectura hexagonal, desplegados en OpenShift y conectados mediante APIs REST y gRPC: análisis del SP y sus dependencias, migración de la lógica y generación de adapters, modelos y utilidades.",
     "experience.role1.point3":
       "Reduje el tiempo de documentación técnica de las migraciones de SP (Sonar, Prisma, Veracode, pruebas unitarias) de 2 días a 2 horas.",
     "experience.role1.point4":
@@ -214,6 +255,9 @@ const translations = {
     "projects.theft.title": "Detección de Robos (Visión por Computador)",
     "projects.theft.description":
       "Pipeline productivo de visión por computador para seguridad en micro-mercados, incluyendo curación de datos, etiquetado, entrenamiento/validación de modelos y evaluación hold-out.",
+    "projects.rag.title": "Asistente RAG Serverless en AWS",
+    "projects.rag.meta": "2026 · Bedrock · S3 Vectors · Lambda · EventBridge · SQS · Cognito · Terraform",
+    "projects.viewCode": "Ver código",
     "projects.theft.meta": "2024 · Impacto: 80% menos tiempo de revisión manual de cámaras",
     "research.title": "Investigación",
     "research.googleScholar": "Google Scholar",
@@ -224,13 +268,6 @@ const translations = {
     "interests.groupAi": "IA y GenAI",
     "interests.groupCloud": "Cloud y datos",
     "interests.groupEng": "Lenguajes e ingeniería",
-    "interests.softSkills": "Habilidades blandas",
-    "interests.soft.problemSolving": "Resolución de problemas",
-    "interests.soft.communication": "Comunicación clara",
-    "interests.soft.writing": "Escritura técnica",
-    "interests.soft.teamwork": "Trabajo en equipo",
-    "interests.soft.ownership": "Responsabilidad",
-    "interests.soft.prototyping": "Prototipado rápido",
     "contact.title": "Contacto",
     "contact.email": "Correo",
     "contact.linkedin": "LinkedIn",
@@ -242,6 +279,41 @@ const translations = {
     "contact.download": "Español (PDF)",
     "contact.cvOther": "Inglés (PDF)",
     "footer.updatedLabel": "Última actualización:",
+    "meta.ogImageAlt": "Adrián Pabón Mendoza, Ingeniero Senior de IA, AWS Certified Solutions Architect – Associate",
+    "ld.description": "Ingeniero Senior de IA que construye GenAI en producción sobre AWS: sistemas de IA agéntica, LLM/RAG, arquitecturas serverless event-driven y migraciones de sistemas legados a la nube.",
+    "ld.occupation": "Ingeniero Senior de IA y Datos",
+    "intro.role": "Ingeniero Senior de IA · IA agéntica y LLM/RAG en AWS",
+    "intro.currentRole": "Ingeniero Senior de Datos e IA en nyxn",
+    "projects.featured": "Proyecto personal · Arquitectura en AWS",
+    "projects.facts.problem": "Problema",
+    "projects.facts.architecture": "Arquitectura",
+    "projects.facts.tradeoffs": "Trade-offs",
+    "projects.facts.result": "Resultado",
+    "projects.rag.diagramAlt": "Arquitectura RAG serverless en AWS: flujos de carga, ingesta asíncrona y consulta",
+    "projects.rag.diagramCaption": "Haz clic para ampliar el diagrama",
+    "lightbox.close": "Cerrar",
+    "lightbox.label": "Diagrama ampliado",
+    "projects.rag.problem": "Responder preguntas sobre documentos privados citando las fuentes, sin pagar por infraestructura ociosa.",
+    "projects.rag.architecture": "Las cargas van directo a S3 con URLs prefirmadas. Los eventos de S3 pasan por EventBridge y SQS hasta una Lambda que sincroniza una Knowledge Base de Bedrock (embeddings Titan, S3 Vectors). Las consultas llegan a un API Gateway protegido con Cognito, donde una Lambda ejecuta Retrieve y luego Converse.",
+    "projects.rag.tradeoffs": "S3 Vectors en lugar de OpenSearch Serverless mantiene el costo en reposo cerca de $0. SQS agrupa las cargas porque una Knowledge Base ejecuta un solo job de ingesta a la vez. Un rol IAM de mínimo privilegio por componente; decisiones documentadas como ADRs.",
+    "projects.rag.result": "Asistente funcionando de punta a punta que responde citando las fuentes, construido primero en la consola y en proceso de codificarse en Terraform.",
+    "projects.rag.codeAria": "Ver el código del Asistente RAG Serverless en GitHub",
+    "projects.facts.criteria": "Criterios de diseño",
+    "projects.facts.quality": "Controles de calidad y seguridad",
+    "projects.ria.eyebrow": "En producción · nyxn",
+    "projects.ria.title": "Plataforma agéntica de selección",
+    "projects.ria.problem": "Contratar era lento: las solicitudes de vacantes no dejaban claro qué se necesitaba y el proceso no tenía un orden claro, desde la solicitud hasta la selección, las entrevistas, la oferta y la contratación.",
+    "projects.ria.architecture": "Plataforma serverless y event-driven en AWS: front end en Amplify, API Gateway con Cognito, Lambda, EventBridge entre las etapas del proceso, DynamoDB, agentes con Bedrock y notificaciones por correo con SES, con infraestructura como código en Terraform.",
+    "projects.ria.criteria": "Cada decisión de arquitectura se evalúa por escalabilidad, confiabilidad y mantenibilidad: servicios de pago por uso que escalan con la demanda, etapas desacopladas mediante eventos y un modelo de datos en DynamoDB diseñado según los patrones de acceso de la plataforma.",
+    "projects.ria.result": "En producción en toda la compañía: el ciclo de contratación, desde la solicitud de la vacante hasta la contratación, es ahora 50% más corto.",
+    "projects.ria.meta": "2026 · Amplify · API Gateway · Cognito · Lambda · EventBridge · DynamoDB · Bedrock · SES · Terraform",
+    "projects.migration.eyebrow": "En producción · IA agéntica",
+    "projects.migration.title": "Migración agéntica: stored procedures → microservicios en Java",
+    "projects.migration.problem": "La lógica de negocio central vivía en stored procedures legados y debía pasar a microservicios cloud-native, cumpliendo en cada servicio los estándares de calidad y seguridad de la compañía y del cliente.",
+    "projects.migration.architecture": "Un pipeline multi-agente analiza cada stored procedure y sus dependencias, migra la lógica a microservicios en Java 25 con arquitectura hexagonal y genera adapters, modelos y utilidades. Los servicios corren en OpenShift (Kubernetes) y se comunican mediante APIs REST y gRPC.",
+    "projects.migration.quality": "Los agentes validan cada servicio con SonarQube, Qualys, Prisma Cloud y Veracode: code smells, bloques de código duplicado y reglas de seguridad definidas por la compañía y el cliente.",
+    "projects.migration.result": "La documentación técnica de cada migración (evidencias de calidad, seguridad y pruebas unitarias) pasó de 2 días a 2 horas.",
+    "projects.migration.meta": "2026 · Java 25 · Arquitectura hexagonal · OpenShift · APIs REST · gRPC · SonarQube · Qualys · Prisma Cloud · Veracode",
   },
 };
 
@@ -338,6 +410,7 @@ function setLanguage(language) {
   updateLanguageSwitch();
   updateSliderDotsLabels();
   updateLastUpdated();
+  renderGitHubCalendar();
 }
 
 function initLanguageToggle() {
@@ -482,7 +555,7 @@ function initReveal() {
   targets.forEach((target) => {
     target.classList.add("reveal");
     target
-      .querySelectorAll(".list > li, .pill-list > li, .project-card, .cert-card, .contact-card")
+      .querySelectorAll(".list > li, .pill-list > li, .project-card, .cert-card, .contact-card, .gh-card")
       .forEach((item, i) => {
         item.classList.add("stagger");
         // Cap the delay so long lists don't keep the last items waiting.
@@ -539,7 +612,7 @@ function initTilt() {
 // Move a soft spotlight with the pointer inside cards.
 function initSpotlight() {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  document.querySelectorAll(".list > li, .project-card, .cert-card, .contact-card").forEach((card) => {
+  document.querySelectorAll(".list > li, .project-card, .cert-card, .contact-card, .gh-card").forEach((card) => {
     card.addEventListener("pointermove", (event) => {
       const rect = card.getBoundingClientRect();
       card.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
@@ -556,3 +629,99 @@ initReveal();
 initSpotlight();
 initCountUp();
 initTilt();
+
+// GitHub contribution calendar, drawn in the site's own colors.
+// Data comes from a public, CORS-enabled proxy of the GitHub profile calendar;
+// if it fails, the section just keeps the "View profile" link.
+const GITHUB_API = "https://github-contributions-api.jogruber.de/v4/";
+
+function renderGitHubCalendar() {
+  const calendar = document.querySelector("[data-github-calendar]");
+  const data = calendar?.githubData;
+  if (!data) return;
+
+  const locale = currentLanguage === "es" ? "es-CO" : "en-US";
+  const total = data.total.lastYear.toLocaleString(locale);
+  const grid = calendar.querySelector("[data-github-grid]");
+  const totalEl = document.querySelector("[data-github-total]");
+
+  totalEl.textContent = interpolate(getMessage("github.total"), { count: total });
+  grid.setAttribute("aria-label", interpolate(getMessage("github.gridLabel"), { count: total }));
+
+  const cells = [];
+  // Pad the first week so each column runs Sunday to Saturday.
+  const firstDay = new Date(`${data.contributions[0].date}T00:00:00`).getDay();
+  for (let i = 0; i < firstDay; i += 1) cells.push('<span class="gh-cell gh-cell--empty"></span>');
+  data.contributions.forEach(({ date, count, level }) => {
+    const label = interpolate(getMessage("github.day"), {
+      count: count.toLocaleString(locale),
+      date: new Date(`${date}T00:00:00`).toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric" }),
+    });
+    cells.push(`<span class="gh-cell gh-level-${level}" title="${label}"></span>`);
+  });
+  grid.innerHTML = cells.join("");
+}
+
+async function initGitHubCalendar() {
+  const calendar = document.querySelector("[data-github-calendar]");
+  if (!calendar) return;
+  try {
+    const user = calendar.getAttribute("data-github-user");
+    const response = await fetch(`${GITHUB_API}${encodeURIComponent(user)}?y=last`);
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!Array.isArray(data.contributions) || !data.contributions.length) return;
+    calendar.githubData = data;
+    renderGitHubCalendar();
+    calendar.hidden = false;
+    document.querySelector("[data-github-total]").hidden = false;
+    document.querySelector("[data-github-legend]").hidden = false;
+    // On narrow screens, start scrolled to the most recent weeks.
+    calendar.scrollLeft = calendar.scrollWidth;
+  } catch {
+    // Network or API failure: keep the profile link only.
+  }
+}
+
+// Open images marked with data-lightbox in an in-page viewer instead of a new tab.
+// Without JS (or without <dialog> support) the link still opens the image directly.
+function initLightbox() {
+  const triggers = document.querySelectorAll("[data-lightbox]");
+  if (!triggers.length || typeof HTMLDialogElement !== "function") return;
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "lightbox";
+  dialog.innerHTML = `
+    <button class="lightbox__close" type="button" data-lightbox-close>
+      <span aria-hidden="true">✕</span>
+    </button>
+    <div class="lightbox__body"><img class="lightbox__img" alt="" /></div>`;
+  document.body.appendChild(dialog);
+  const img = dialog.querySelector(".lightbox__img");
+  const closeBtn = dialog.querySelector("[data-lightbox-close]");
+
+  const close = () => dialog.close();
+  closeBtn.addEventListener("click", close);
+  // Clicking the dark backdrop (the dialog itself, not its content) closes it.
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) close();
+  });
+  dialog.addEventListener("close", () => document.documentElement.classList.remove("has-lightbox"));
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      const source = trigger.querySelector("img");
+      img.src = trigger.getAttribute("href");
+      img.alt = source ? source.alt : "";
+      closeBtn.setAttribute("aria-label", getMessage("lightbox.close"));
+      dialog.setAttribute("aria-label", getMessage("lightbox.label"));
+      document.documentElement.classList.add("has-lightbox");
+      dialog.showModal();
+      closeBtn.focus();
+    });
+  });
+}
+
+initGitHubCalendar();
+initLightbox();
