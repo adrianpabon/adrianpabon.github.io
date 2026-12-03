@@ -1,1 +1,3 @@
 .claude
+# Generated at deploy time by tools/fetch-github-contributions.mjs
+data/github-contributions.json

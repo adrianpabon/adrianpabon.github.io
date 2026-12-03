@@ -1,0 +1,51 @@
+name: Deploy site to GitHub Pages
+
+# Publishes the static site and refreshes the GitHub contribution data
+# (data/github-contributions.json) on every push to main and once a day,
+# without committing generated files.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 11 * * *" # daily, 06:00 Colombia time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Not fatal: if GitHub's calendar can't be read, the page falls back to the public API.
+      - name: Fetch GitHub contribution calendar
+        continue-on-error: true
+        run: node tools/fetch-github-contributions.mjs adrianpabon
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
